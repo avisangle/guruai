@@ -85,3 +85,4 @@
 - 2026-11-27 GURU-50: 3 merged, 0 parked (#62, #63, #64); integrate L1 CLEAN
 - 2026-11-27 GURU-54: 1 merged, 0 parked (#65); PRD and wireframe point at D-GURU-52, shared checkProof
 - 2026-11-27 GURU-55: 1 merged, 0 parked (#66)
+- 2026-12-01 GURU-57 breakdown: pilot lesson catalogue epic, 10 stories GURU-58 to GURU-67 in 8 levels, human-gated voicing GURU-68 to GURU-70 outside the epic (Jira only)
