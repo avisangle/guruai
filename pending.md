@@ -1,5 +1,5 @@
 - 2026-11-14 Pati's Gemini takes (nohear, tryagain, hint, correct) fail the script-word check on some transcriber runs: listen before Pati ships. Unblocked when Pati is scheduled.
-- Lesson kg-mr-swar-1: anchor words and line grammar need the owner's check, then the primary teacher reviewer (blueprint step 3). Unblocks: voice generation for the lesson.
+- Lesson kg-mr-swar-1: anchor words and line grammar need the primary teacher reviewer (blueprint step 3). Unblocks: voice generation for the lesson.
 - Speech check for isolated vowels (इ/ई, उ/ऊ differ only in length): decide how the evaluator treats these pairs (unclear vs wrong) when building answer checking; blueprint fallback is letter tiles.
 - Expo app shell (app/): runs on the owner's phone in Expo Go (2026-11-14). Still unchecked: frame rate on a 2 to 3 GB phone. If frames drop: smaller Shekru, half-rate updates, or Skia renderer. 2026-11-27: Skia renderer shipped (GURU-48); the owner has no 2 to 3 GB phone and proceeds to the pilot without this check, so the PRD minimum-phone criteria (Android 10, 3 GB) stay unverified. Unblocks: a 2 to 3 GB phone, or a pilot family's report from one.
 - app/app.json disables mic permission (expo-audio recordAudioAndroid: false). Revisit when speech-to-text is built.

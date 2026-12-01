@@ -57,7 +57,7 @@ Commit `content/packs.lock.json` after a publish.
 
 ## Authoring
 
-How to add a catalogue entry (lesson, item, tutor line, pack) so it matches what ships. Where this section says "open point", the existing files give no rule; it describes what the existing lines do, and the owner decides whether to make it a rule. Product rules: `docs/prd/guruai-v1.md` (tutor lines use only Marathi and English, never Hindi).
+How to add a catalogue entry (lesson, item, tutor line, pack) so it matches what ships. Product rules: `docs/prd/guruai-v1.md` (tutor lines use only Marathi and English, never Hindi).
 
 ### (a) Wording rules for lessons and tutor lines
 
@@ -78,9 +78,9 @@ Line grammar the existing lessons use (describe, do not extend; copy the closest
 - Marathi letter item. `<oblique>` is the anchor word's stem before "चा" (खार → खारी, एडका → एडक्या, अननस → अननसा). `teach`: "हे बघ, <letter>. <letter> <oblique>चा! आता तू म्हण!" ("हे बघ, ख. ख खारीचा! आता तू म्हण!"). `hint`: "हे अक्षर <oblique>चं आहे. <anchor>! आता तू सांग!" ("हे अक्षर खारीचं आहे. खार! आता तू सांग!"). `correct`: "<letter>, <oblique>चा!" ("ख, खारीचा!"), which names the answer and never praises (`docs/decisions/D-GURU-19-tutor-variety.md`). `react_1`: one short playful line about the picture ("खारुताई झाडावर सरसर चढली!"). Where Gemini swaps the anchor word, `teach` adds context before the anchor (ऐ: "हे बघ, ऐ. ऐना म्हणजे आरसा. ऐ ऐन्याचा! आता तू म्हण!").
 - English letter item. The spoken letter name and anchor word in Devanagari. `teach`: "हे बघ, <name>. <name> फॉर <word>! आता तू म्हण!" ("हे बघ, बी. बी फॉर बॉल! आता तू म्हण!"). `hint`: "हे अक्षर <word>चं आहे. <word>! आता तू सांग!" (the word does not change before "चं"). `correct`: "<name> फॉर <word>!", no comma ("बी फॉर बॉल!"). `react_1` as for Marathi ("टप टप टप! चेंडू उड्या मारतोय!"). The item's `captions` write `teach`, `hint` and `correct` with the letter and word in Latin ("हे बघ, B. B for Ball! आता तू म्हण!"); `react_1` has none.
 - Lesson lines. `intro`: "नमस्कार! आज आपण <count> नवीन अक्षरं शिकूया. चल, सुरू करूया!" (Marathi lessons) or "नमस्कार! आज आपण इंग्रजीची <count> अक्षरं शिकूया. चल, सुरू करूया!" (English lessons), with the count as a word ("पाच", "सहा"). `quiz_intro`, the same in every lesson: "आता एक खेळ! अक्षर बघ आणि त्याचं नाव सांग.". `outro`: "आजचा अभ्यास संपला! आज आपण <letters> शिकलो. उद्या भेटूया!", the letters comma-separated; an English lesson's `captions.outro` writes them in Latin ("A, B, C, D, E").
-- Anchor items carry `anchor.word`, `anchor.picture` and `accepted_variants`. Marathi: "<letter> <oblique>चा" and the bare anchor word ("ख खारीचा", "खार"), plus everyday words per the `accepted_variants` paragraph above. English: "<name> फॉर <word>", "<name> फोर <word>", "<name> <word>" and the bare word ("बी फॉर बॉल", "बी फोर बॉल", "बी बॉल", "बॉल"), plus any other spelling of the name the judge should accept ("डब्ल्यू", "जेड").
+- Anchor items carry `anchor.word`, `anchor.picture` and `accepted_variants`. Marathi: "<letter> <oblique>चा" and the bare anchor word ("ख खारीचा", "खार"), plus everyday words per the `accepted_variants` paragraph above. English: "<name> फॉर <word>", "<name> फोर <word>", "<name> <word>" and the bare word ("बी फॉर बॉल", "बी फोर बॉल", "बी बॉल", "बॉल"), plus any other spelling of the name the judge should accept ("डब्ल्यू", "जेड"). Other spellings of the anchor form may also be listed in `accepted_variants`, as "ऊ उसाचा" next to "ऊ ऊसाचा" (item `uu` in `content/lessons/kg-mr-swar-1.json`).
 
-Open point, child-level vocabulary for ages 4 to 8: no file gives a word list or a level rule. The existing anchors are everyday picture words (खार, चमचा, ॲपल, बॉल) and the lines use short imperatives and one idea per sentence. A new anchor word is judged by the owner and the teacher reviewer in step (g).
+Child-level vocabulary for ages 4 to 8: there is no fixed word list. The existing anchors are everyday picture words (खार, चमचा, ॲपल, बॉल) and the lines use short imperatives and one idea per sentence. A new anchor word is judged by the teacher reviewer in step (g).
 
 ### (b) Fixed voice settings
 
@@ -135,8 +135,8 @@ The cut is the 5th percentile of the existing takes' median pitch. Only takes be
 
 Source: Product Blueprint v3, "How a lesson gets made" (steps: syllabus scan, author, teacher review, prompt lines, audio, listen-through, child test, publish; "Steps 3, 6 and 7 stay human").
 
-1. Author: an LLM drafts, the owner edits, following (a) to (c).
-2. Owner check of anchor words and line grammar, then the primary teacher reviewer (blueprint step 3: accuracy and age fit). Both before voicing.
+1. Author: an LLM drafts, following (a) to (c).
+2. The primary teacher reviewer (blueprint step 3: accuracy and age fit) is the only review, before voicing.
 3. Voice (d).
 4. Pitch check (e).
 5. Listen-through (blueprint step 6).
