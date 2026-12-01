@@ -135,7 +135,7 @@ The cut is the 5th percentile of the existing takes' median pitch. Only takes be
 
 Source: Product Blueprint v3, "How a lesson gets made" (steps: syllabus scan, author, teacher review, prompt lines, audio, listen-through, child test, publish; "Steps 3, 6 and 7 stay human").
 
-1. Author: an LLM drafts, the owner edits, following (a) to (c).
+1. Author: an LLM drafts, following (a) to (c).
 2. The primary teacher reviewer, the only review before voicing (blueprint step 3: accuracy and age fit).
 3. Voice (d).
 4. Pitch check (e).
