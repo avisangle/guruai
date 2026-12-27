@@ -251,7 +251,13 @@ export function createDownloader(deps: DownloaderDeps) {
       worker = (async () => {
         try {
           while (queue.length) {
-            await runJob(queue[0]);
+            const job = queue[0];
+            try {
+              await runJob(job);
+            } catch {
+              // A file that cannot be installed (say, a full disk) must not block the rest of the queue.
+              setRow(job, 'failed', fs.size(partPath(job)) ?? 0);
+            }
             queue.shift();
           }
         } finally {
@@ -289,6 +295,11 @@ export function createDownloader(deps: DownloaderDeps) {
         if (done - saved >= PROGRESS_STEP) {
           setRow(job, 'downloading', done);
           saved = done;
+          // The network, or the parent's mobile-data switch, may have changed since the file started.
+          if (!usable(await deps.network.getNetworkStateAsync())) {
+            await reader.cancel?.();
+            return false;
+          }
         }
       }
       setRow(job, 'downloading', done);
