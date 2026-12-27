@@ -567,6 +567,43 @@ describe('downloader', () => {
     expect(m.dl.downloadStatus().waitingForWifi).toBe(false);
   });
 
+  it('stops the file in flight when the parent turns mobile data off, and resumes it on Wi-Fi', async () => {
+    const r = rig({ net: 'CELLULAR', allowMobileData: true });
+    // The fake server never yields a macrotask, so flip the switch from a progress update.
+    const unsubscribe = r.dl.subscribe(() => {
+      if (!installRow(r.db, 'mr_ctc_wav.int8')?.bytes_done) return;
+      unsubscribe();
+      r.db.run('UPDATE device SET allow_mobile_data = 0');
+    });
+    run(r.dl.startInitialDownloads());
+    await settle();
+    expect(modelInstalled(r)).toBe(false);
+    expect(r.server.servedBytes[MODEL_URL]).toBeLessThan(MODEL.length);
+    expect(r.dl.downloadStatus().waitingForWifi).toBe(true);
+
+    r.net.switchTo('WIFI');
+    await until(() => modelInstalled(r), 'model resumed on Wi-Fi');
+    expect(r.server.fileRequests(MODEL_URL)[1].range).toMatch(/^bytes=[1-9]\d*-$/);
+    expect(hashOf(r.fsys.contents(MODEL_PATH))).toBe(sha256Hex(MODEL));
+  });
+
+  it('a file that cannot be installed is marked failed, the rest of the queue goes on, and a retry installs it', async () => {
+    const r = rig();
+    const move = r.fsys.api.move;
+    r.fsys.api.move = () => {
+      throw new Error('disk full');
+    };
+    run(r.dl.queuePacks(['mr_ctc_wav.int8', 'shekru.kg-en-letters']));
+    await until(() => installRow(r.db, 'shekru.kg-en-letters')?.status === 'installed', 'pack after the failed model');
+    expect(installRow(r.db, 'mr_ctc_wav.int8')?.status).toBe('failed');
+
+    // The verified download is kept, so the retry only installs it.
+    r.fsys.api.move = move;
+    run(r.dl.queuePacks(['mr_ctc_wav.int8']));
+    await until(() => modelInstalled(r), 'model installed on retry');
+    expect(r.server.fileRequests(MODEL_URL)).toHaveLength(1);
+  });
+
   it('does not start by itself when free space is short; the plan says what is needed', async () => {
     const r = rig({ fsys: fakeFs(MODEL.length + RESERVE - 1) });
     run(r.dl.startInitialDownloads());
